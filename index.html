@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宁华虚拟航空 - Ninghua Airlines</title>
+    <!-- 添加网页图标 -->
+    <link rel="icon" type="image/webp" href="https://youke.xn--y7xa690gmna.cn/s1/2026/01/27/697853b1651aa.webp">
+    <link rel="shortcut icon" href="https://youke.xn--y7xa690gmna.cn/s1/2026/01/27/697853b1651aa.webp">
+    <link rel="apple-touch-icon" href="https://youke.xn--y7xa690gmna.cn/s1/2026/01/27/697853b1651aa.webp">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a3a6c;
+            --secondary-blue: #2a5a9c;
+            --accent-blue: #4a8ae4;
+            --light-blue: #e8f2ff;
+            --dark-blue: #0a1a36;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --gray-bg: #f5f7fa;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: var(--gray-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 - 白色，高度缩小 */
+        header {
+            background-color: var(--white);
+            color: var(--text-dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0; /* 上下padding从15px减少到10px */
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* 间隙从15px减少到12px */
+        }
+        
+        /* 上边栏logo缩小 */
+        .header-logo-img {
+            height: 45px; /* 从60px减少到45px */
+            width: auto;
+        }
+        
+        .logo-text h1 {
+            font-size: 20px; /* 从24px减少到20px */
+            margin-bottom: 3px; /* 从5px减少到3px */
+            color: var(--primary-blue);
+        }
+        
+        .logo-text p {
+            font-size: 12px; /* 从14px减少到12px */
+            color: var(--secondary-blue);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px; /* 从25px减少到20px */
+        }
+        
+        nav ul li a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px; /* 从16px减少到15px */
+            transition: color 0.3s;
+            padding: 6px 0; /* 从8px减少到6px */
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-blue);
+        }
+        
+        nav ul li a.active {
+            color: var(--accent-blue);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px; /* 从-5px调整到-3px */
+            left: 0;
+            width: 100%;
+            height: 2px; /* 从3px减少到2px */
+            background-color: var(--accent-blue);
+            border-radius: 2px;
+        }
+        
+        /* 移动端菜单按钮 */
+        .menu-toggle {
+            display: none;
+            font-size: 22px; /* 从24px减少到22px */
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+        
+        /* 横幅区域 */
+        .banner {
+            background: linear-gradient(rgba(26, 58, 108, 0.9), rgba(26, 58, 108, 0.8)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 50px;
+        }
+        
+        .banner h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* 主要内容区域 */
+        main {
+            padding-bottom: 60px;
+        }
+        
+        section {
+            margin-bottom: 70px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-blue);
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-blue);
+        }
+        
+        /* 涂装展示区域 */
+        .livery-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .livery-intro {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        
+        .aircraft-models {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .model-tag {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: 1px solid var(--accent-blue);
+        }
+        
+        /* 飞机涂装图片集 - 只显示图片，不显示文字 */
+        .aircraft-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .aircraft-image-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .aircraft-image-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .aircraft-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* 联系与加入区域 */
+        .contact-section, .join-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info, .join-info {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .contact-info h3, .join-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .email-link {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 25px 0;
+            transition: background-color 0.3s;
+        }
+        
+        .email-link:hover {
+            background-color: var(--secondary-blue);
+        }
+        
+        .email-link i {
+            margin-right: 8px;
+        }
+        
+        .instructions {
+            background-color: var(--light-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            border-left: 4px solid var(--accent-blue);
+        }
+        
+        /* 页脚 - 白色，logo放大 */
+        footer {
+            background-color: var(--white);
+            color: var(--text-dark);
+            padding: 50px 0 30px;
+            box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        /* 页底logo放大 */
+        .footer-logo img {
+            height: 90px; /* 从70px增加到90px */
+            margin-bottom: 20px; /* 从15px增加到20px */
+            width: auto;
+        }
+        
+        .footer-links {
+            flex: 2;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            color: #666666;
+            line-height: 1.8;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .aircraft-images {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 10px; /* 从15px减少到10px */
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 8px 0; /* 从10px减少到8px */
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                position: absolute;
+                top: 20px; /* 从25px调整到20px */
+                right: 20px;
+            }
+            
+            .banner h2 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-section, .join-section {
+                padding: 30px 20px;
+            }
+            
+            .aircraft-images {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-logo img {
+                height: 80px; /* 移动端适当调整 */
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .banner {
+                padding: 60px 20px;
+            }
+            
+            .banner h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .footer-logo img {
+                height: 70px; /* 更小屏幕适当调整 */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 - 白色背景，使用带文字的logo，高度缩小 -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <!-- 使用带文字的logo，已缩小 -->
+                <img src="https://youke.xn--y7xa690gmna.cn/s1/2026/01/27/697853b1651aa.webp" alt="宁华航空 Logo" class="header-logo-img">
+                <div class="logo-text">
+                    <h1>宁华航空</h1>
+                    <p>Ninghua Airlines</p>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="active">首页</a></li>
+                    <li><a href="#rfs">RFS涂装</a></li>
+                    <li><a href="#aircraft">飞机涂装</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                    <li><a href="#join">加入我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 横幅 -->
+    <section class="banner" id="home">
+        <div class="container">
+            <h2>欢迎来到宁华虚拟航空</h2>
+            <p>我们致力于提供最真实的虚拟飞行体验，连接世界各地的飞行爱好者，共同探索天空的无限可能。</p>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <main class="container">
+        <!-- RFS涂装部分 - 已删除下载页面内容 -->
+        <section id="rfs">
+            <div class="section-title">
+                <h2>RFS涂装</h2>
+            </div>
+            
+            <div class="livery-section">
+                <div class="livery-intro">
+                    <p>所有涂装名称均为：<strong>Ninghua Airlines</strong>，以下是我们为不同机型设计的专属RFS涂装：</p>
+                </div>
+                
+                <div class="aircraft-models">
+                    <div class="model-tag">787-10</div>
+                    <div class="model-tag">737-800</div>
+                    <div class="model-tag">321-200</div>
+                    <div class="model-tag">350-900</div>
+                    <div class="model-tag">330-900</div>
+                </div>
+                
+                <div class="livery-intro">
+                    <p>RFS (Real Flight Simulator) 涂装专为飞行模拟游戏设计，提供高度逼真的视觉体验。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 飞机涂装部分 - 只显示图片，不显示文字 -->
+        <section id="aircraft">
+            <div class="section-title">
+                <h2>飞机涂装展示</h2>
+            </div>
+            
+            <div class="livery-section">
+                <div class="livery-intro">
+                    <p>欣赏宁华航空各机型的精美涂装设计，每一款涂装都体现了我们的品牌理念和航空美学。</p>
+                </div>
+                
+                <div class="aircraft-images">
+                    <div class="aircraft-image-item">
+                        <img src="https://s41.ax1x.com/2026/01/27/pZRDp90.jpg" alt="宁华航空涂装 1" class="aircraft-image">
+                    </div>
+                    <div class="aircraft-image-item">
+                        <img src="https://s41.ax1x.com/2026/01/27/pZRBxNn.jpg" alt="宁华航空涂装 2" class="aircraft-image">
+                    </div>
+                    <div class="aircraft-image-item">
+                        <img src="https://s41.ax1x.com/2026/01/27/pZRBvAs.jpg" alt="宁华航空涂装 3" class="aircraft-image">
+                    </div>
+                    <div class="aircraft-image-item">
+                        <img src="https://s41.ax1x.com/2026/01/27/pZRBX7j.jpg" alt="宁华航空涂装 4" class="aircraft-image">
+                    </div>
+                    <div class="aircraft-image-item">
+                        <img src="https://s41.ax1x.com/2026/01/27/pZRBOBQ.jpg" alt="宁华航空涂装 5" class="aircraft-image">
+                    </div>
+                    <div class="aircraft-image-item">
+                        <img src="https://s41.ax1x.com/2026/01/27/pZRBLng.jpg" alt="宁华航空涂装 6" class="aircraft-image">
+                    </div>
+                    <div class="aircraft-image-item">
+                        <img src="https://s41.ax1x.com/2026/01/27/pZRBbjS.jpg" alt="宁华航空涂装 7" class="aircraft-image">
+                    </div>
+                    <div class="aircraft-image-item">
+                        <img src="https://s41.ax1x.com/2026/01/27/pZRBHc8.jpg" alt="宁华航空涂装 8" class="aircraft-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系我们部分 -->
+        <section id="contact">
+            <div class="section-title">
+                <h2>联系我们</h2>
+            </div>
+            
+            <div class="contact-section">
+                <div class="contact-info">
+                    <h3>我们期待您的来信</h3>
+                    <p>如果您有任何问题、建议或合作意向，请随时通过以下邮箱与我们联系。我们将在24小时内回复您的邮件。</p>
+                    
+                    <a href="mailto:ausrin@qq.com" class="email-link">
+                        <i class="fas fa-envelope"></i> ausrin@qq.com
+                    </a>
+                    
+                    <p>我们的团队将竭诚为您服务，解答您关于宁华虚拟航空的任何疑问，包括RFS涂装、加入流程等。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 加入我们部分 - 已删除"成为会员后..."的文字 -->
+        <section id="join">
+            <div class="section-title">
+                <h2>加入我们</h2>
+            </div>
+            
+            <div class="join-section">
+                <div class="join-info">
+                    <h3>成为宁华虚拟航空的一员</h3>
+                    <p>我们正在寻找热爱飞行的虚拟飞行员、调度员和管理人员。如果您对航空充满热情，并希望加入一个友好的虚拟航空社区，请立即申请加入我们！</p>
+                    
+                    <div class="instructions">
+                        <p><strong>申请方式：</strong>请发送邮件至 <strong>ausrin@qq.com</strong></p>
+                        <p><strong>邮件标题格式：</strong>成员加入：您的手机号+您的姓名</p>
+                        <p>例如：成员加入：13800138000+张三</p>
+                    </div>
+                    
+                    <!-- 已删除"成为会员后，您将获得..."的文字 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 - 白色背景，使用不带文字的logo，logo放大 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <!-- 使用不带文字的logo，已放大 -->
+                    <img src="https://youke.xn--y7xa690gmna.cn/s1/2026/01/27/697853b1809d8.webp" alt="宁华航空 Logo">
+                    <p>宁华虚拟航空致力于为飞行模拟爱好者提供最真实的虚拟飞行体验，连接全球飞行爱好者，共同探索航空世界的奥秘。</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>快速链接</h4>
+                        <ul>
+                            <li><a href="#home">首页</a></li>
+                            <li><a href="#rfs">RFS涂装</a></li>
+                            <li><a href="#aircraft">飞机涂装</a></li>
+                            <li><a href="#contact">联系我们</a></li>
+                            <li><a href="#join">加入我们</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>机型</h4>
+                        <ul>
+                            <li>787-10</li>
+                            <li>737-800</li>
+                            <li>321-200</li>
+                            <li>350-900</li>
+                            <li>330-900</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>联系我们</h4>
+                        <ul>
+                            <li>邮箱：ausrin@qq.com</li>
+                            <li>RFS涂装</li>
+                            <li>虚拟航空社区</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 宁华虚拟航空 (Ninghua Airlines) 版权所有</p>
+                <p>本网站为虚拟航空公司官方网站，与实际航空公司无关连 | 本网站由智拓新创代理开发</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        menuToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            menuToggle.querySelector('i').classList.toggle('fa-bars');
+            menuToggle.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // 导航链接点击效果
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // 移除所有active类
+                navLinks.forEach(item => item.classList.remove('active'));
+                // 为当前点击的链接添加active类
+                this.classList.add('active');
+                
+                // 移动端点击后关闭菜单
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    menuToggle.querySelector('i').classList.remove('fa-times');
+                    menuToggle.querySelector('i').classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // 页面滚动时高亮当前部分
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // 图片加载错误处理
+        document.querySelectorAll('img').forEach(img => {
+            img.onerror = function() {
+                this.src = 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80';
+                this.alt = '图片加载失败，显示默认航空图片';
+            };
+        });
+    </script>
+</body>
+</html>
